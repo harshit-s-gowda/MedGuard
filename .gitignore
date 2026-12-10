@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+frontend/dist/
+*.db
+.medguard.pid
+logs/*.log
+__pycache__/
