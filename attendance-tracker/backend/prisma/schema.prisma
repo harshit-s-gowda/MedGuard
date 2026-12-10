@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  collegeId     String    @unique
+  name          String
+  passwordHash  String
+  role          String    @default("STUDENT")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  class         Class?    @relation(fields: [classId], references: [id])
+  classId       String?
+
+  attendance    Attendance[] @relation("UserAttendance")
+  markedAttendance Attendance[] @relation("markedBy")
+  resetTokens   PasswordResetToken[]
+  notifications Notification[]
+}
+
+model Subject {
+  id          String      @id @default(cuid())
+  name        String
+  code        String?     @unique
+  class       Class       @relation(fields: [classId], references: [id])
+  classId     String
+  sessions    Session[]
+
+  @@unique([name, classId])
+}
+
+model Class {
+  id          String    @id @default(cuid())
+  name        String
+  academicYear String
+  createdAt   DateTime  @default(now())
+
+  students    User[]
+  subjects    Subject[]
+  sessions    Session[]
+}
+
+model Session {
+  id          String     @id @default(cuid())
+  date        DateTime
+  subject     Subject    @relation(fields: [subjectId], references: [id])
+  subjectId   String
+  class       Class      @relation(fields: [classId], references: [id])
+  classId     String
+  topic       String?
+  createdAt   DateTime   @default(now())
+
+  attendance  Attendance[]
+
+  @@unique([subjectId, classId, date])
+}
+
+model Attendance {
+  id          String   @id @default(cuid())
+  student     User     @relation("UserAttendance", fields: [studentId], references: [id])
+  studentId   String
+  session     Session  @relation(fields: [sessionId], references: [id])
+  sessionId   String
+  status      String
+  markedBy    User?    @relation("markedBy", fields: [markedById], references: [id])
+  markedById  String?
+  markedAt    DateTime @default(now())
+
+  @@unique([studentId, sessionId])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([token])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  userId    String?
+  userName  String?
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  type        String
+  title       String
+  message     String
+  sentAt      DateTime?
+  createdAt   DateTime @default(now())
+  read        Boolean  @default(false)
+}
