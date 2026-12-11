@@ -1,0 +1,15 @@
+# Builds and publishes the Student Attendance Tracker frontend.
+# Settings here take precedence over the project's UI build settings.
+[build]
+  base = "attendance-tracker/frontend"
+  # Install dependencies explicitly so the build works in every deploy
+  # context, including CLI-driven deploys that skip the install step.
+  command = "npm install --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+# The app uses client-side routing (React Router), so serve index.html
+# for deep links such as /login, /teacher, /student and /admin.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
