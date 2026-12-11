@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/attendance-tracker/frontend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "npm"
+    directory: "/attendance-tracker/backend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

@@ -1,0 +1,13 @@
+{
+  "services": [
+    {
+      "name": "attendance-tracker-frontend",
+      "type": "static",
+      "port": 3000,
+      "build": {
+        "cmd": "cd frontend && npm install && npm run build",
+        "outputDir": "frontend/dist"
+      }
+    }
+  ]
+}

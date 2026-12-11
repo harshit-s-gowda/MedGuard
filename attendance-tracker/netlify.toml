@@ -1,0 +1,29 @@
+# Netlify Configuration for Attendance Tracker
+# Free deployment option
+
+[build]
+  publish = "frontend/dist"
+  command = "cd frontend && npm install && npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirect API requests to backend server
+[[redirects]]
+  from = "/api/*"
+  to = "https://attendance-tracker-backend.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Single page app fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[dev]
+  framework = "vite"
+  command = "cd frontend && npm run dev"
+  port = 3000
+  targetPort = 3000
+  publish = "frontend/dist"
