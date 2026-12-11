@@ -1,0 +1,41 @@
+# fly.toml - Fly.io deployment configuration
+# Free tier: 3 shared CPU, 256MB RAM, 3GB persistent volume
+
+app = "attendance-tracker-backend"
+
+primary_region = "iad"
+
+[build]
+  builder = "paketobuildpacks/builder:base"
+
+[env]
+  PORT = "5000"
+  NODE_ENV = "production"
+  JWT_SECRET = "change-me-in-production-to-random-32+chars"
+  BCRYPT_ROUNDS = "12"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 5000
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [[services.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+    type = "str"
+    port = 5000
+    method = "GET"
+    path = "/api/health"
+
+[mounts]
+  source = "attendance-tracker-data"
+  destination = "/app/data"

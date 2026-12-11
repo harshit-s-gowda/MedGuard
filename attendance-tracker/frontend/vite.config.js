@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
       }
     },
     // Base path for production deployment
-    base: '/'
+    base: '/',
     build: {
       outDir: 'dist',
       assetsDir: 'assets',
